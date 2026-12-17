@@ -1,0 +1,61 @@
+{
+  "name": "valer-browser",
+  "productName": "VALER",
+  "version": "1.0.0",
+  "description": "VALER — быстрый браузер с тёмным дизайном",
+  "author": "VALER",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "build:ui": "vite build",
+    "start": "vite build && electron .",
+    "pack": "vite build && electron-builder --win --dir",
+    "dist": "vite build && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^36.9.5",
+    "electron-builder": "^25.1.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.0"
+  },
+  "build": {
+    "appId": "com.valer.browser",
+    "productName": "VALER",
+    "copyright": "VALER",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VALER",
+      "language": "1049",
+      "artifactName": "VALER-Setup-${version}.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@36.9.5": true
+  }
+}
